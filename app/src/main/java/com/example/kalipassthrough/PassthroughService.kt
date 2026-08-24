@@ -18,7 +18,8 @@ class PassthroughService : Service() {
 
     private val qmp = QmpClient()
 
-    private val binder = object : IPassthroughService.Stub() {
+    private val binder = object : PassthroughBinder() {
+
         override fun status(): String {
             return "{\"status\":\"running\",\"qmp\":true}"
         }
@@ -56,11 +57,10 @@ class PassthroughService : Service() {
 
     /**
      * 弹授权框：告知用户「某应用请求透传权限」。
-     * 简化实现：这里用一条系统通知/日志占位，生产可换成前台 Activity 弹窗。
+     * 占位实现：记录日志。生产可换成前台 Activity 弹窗。
      */
     private fun requestGrant(uid: Int) {
         val pkg = packageManager.getNameForUid(uid) ?: "unknown($uid)"
-        // 占位：实际应跳转到一个授权 Activity，让用户点允许/拒绝
         android.util.Log.i("PassthroughAuth", "应用 $pkg (uid=$uid) 请求透传权限")
     }
 
