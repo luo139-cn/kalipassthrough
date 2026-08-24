@@ -24,6 +24,15 @@
             android:multiprocess="false"
             android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
 
+        <!-- 透传 Binder 服务：其他应用通过 bindService 调用 -->
+        <service
+            android:name=".PassthroughService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.example.kalipassthrough.action.PASSTHROUGH" />
+            </intent-filter>
+        </service>
+
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -32,5 +41,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".AuthActivity"
+            android:exported="false" />
+
     </application>
 </manifest>
