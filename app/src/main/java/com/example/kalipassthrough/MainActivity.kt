@@ -14,28 +14,33 @@ class MainActivity : Activity() {
         setContentView(R.layout.activity_main)
         statusText = findViewById(R.id.status_text)
 
-        // 检查 Shizuku 是否已授权
-        if (ShizukuHelper.isReady()) {
-            statusText.text = "Shizuku 已连接 ✓\n开始检测 USB 设备..."
-            UsbDetector.scan(this) { devices ->
-                runOnUiThread {
-                    statusText.text = "检测到 ${devices.size} 个 USB 设备\n" +
-                        devices.joinToString("\n") { it }
+        try {
+            // 检查 Shizuku 是否已授权
+            if (ShizukuHelper.isReady()) {
+                statusText.text = "Shizuku 已连接 ✓\n开始检测 USB 设备..."
+                UsbDetector.scan(this) { devices ->
+                    runOnUiThread {
+                        statusText.text = "检测到 ${devices.size} 个 USB 设备\n" +
+                            devices.joinToString("\n") { it }
+                    }
                 }
-            }
-        } else {
-            statusText.text = "Shizuku 未连接，点击授权"
-            ShizukuHelper.requestPermission(this) {
-                runOnUiThread {
-                    statusText.text = "授权完成，重新检测..."
-                    UsbDetector.scan(this@MainActivity) { devices ->
-                        runOnUiThread {
-                            statusText.text = "检测到 ${devices.size} 个 USB 设备\n" +
-                                devices.joinToString("\n") { it }
+            } else {
+                statusText.text = "Shizuku 未连接，点击授权"
+                ShizukuHelper.requestPermission(this) {
+                    runOnUiThread {
+                        statusText.text = "授权完成，重新检测..."
+                        UsbDetector.scan(this@MainActivity) { devices ->
+                            runOnUiThread {
+                                statusText.text = "检测到 ${devices.size} 个 USB 设备\n" +
+                                    devices.joinToString("\n") { it }
+                            }
                         }
                     }
                 }
             }
+        } catch (e: Throwable) {
+            // 任何启动异常都不闪退，而是显示错误信息
+            statusText.text = "启动异常: ${e.javaClass.simpleName}\n${e.message}"
         }
     }
 

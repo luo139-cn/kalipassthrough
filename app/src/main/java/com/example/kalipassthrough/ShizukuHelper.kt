@@ -1,45 +1,45 @@
 package com.example.kalipassthrough
 
 import android.app.Activity
-import android.content.Intent
+import android.content.pm.PackageManager
 import rikka.shizuku.Shizuku
-import rikka.shizuku.ShizukuProvider
 
 object ShizukuHelper {
 
     const val REQUEST_CODE = 1001
 
-    private val listener = object : Shizuku.OnRequestPermissionResultListener {
-        private var callback: ((Boolean) -> Unit)? = null
-        override fun onRequestPermissionResult(requestCode: Int, grantResult: Int) {
-            callback?.invoke(grantResult == android.content.pm.PackageManager.PERMISSION_GRANTED)
-        }
-        fun setCallback(cb: (Boolean) -> Unit) { callback = cb }
-    }
-
     fun isReady(): Boolean {
-        return Shizuku.isPreV11() || Shizuku.checkSelfPermission() ==
-            android.content.pm.PackageManager.PERMISSION_GRANTED
+        return try {
+            if (!Shizuku.pingBinder()) {
+                false
+            } else if (Shizuku.isPreV11()) {
+                true
+            } else if (Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED) {
+                true
+            } else {
+                Shizuku.shouldShowRequestPermissionRationale()
+            }
+        } catch (e: Throwable) {
+            false
+        }
     }
 
     fun requestPermission(activity: Activity, onResult: (Boolean) -> Unit) {
-        if (Shizuku.isPreV11()) {
-            onResult(true)
-            return
-        }
-        if (Shizuku.shouldShowRequestPermissionRationale()) {
-            // 已授权
-            onResult(true)
-            return
-        }
-        // 绑定并回调
-        val cb = object : Shizuku.OnRequestPermissionResultListener {
-            override fun onRequestPermissionResult(requestCode: Int, grantResult: Int) {
-                Shizuku.removeRequestPermissionResultListener(this)
-                onResult(grantResult == android.content.pm.PackageManager.PERMISSION_GRANTED)
+        try {
+            if (Shizuku.isPreV11()) {
+                onResult(true)
+                return
             }
+            val cb = object : Shizuku.OnRequestPermissionResultListener {
+                override fun onRequestPermissionResult(requestCode: Int, grantResult: Int) {
+                    Shizuku.removeRequestPermissionResultListener(this)
+                    onResult(grantResult == PackageManager.PERMISSION_GRANTED)
+                }
+            }
+            Shizuku.addRequestPermissionResultListener(cb)
+            Shizuku.requestPermission(REQUEST_CODE)
+        } catch (e: Throwable) {
+            onResult(false)
         }
-        Shizuku.addRequestPermissionResultListener(cb)
-        Shizuku.requestPermission(REQUEST_CODE)
     }
 }
