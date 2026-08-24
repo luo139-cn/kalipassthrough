@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write  # 允许创建 Release
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,8 +32,21 @@ jobs:
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
 
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: kalipassthrough-debug
           path: app/build/outputs/apk/debug/*.apk
+
+      - name: Publish Release
+        if: success()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v0.2"
+          gh release delete "$TAG" --yes 2>/dev/null || true
+          gh release create "$TAG" \
+            app/build/outputs/apk/debug/*.apk \
+            --title "KaliPassthrough v0.2" \
+            --notes "免 root USB 网卡透传（Shizuku + QEMU QMP + Binder IBO IPC 授权）\n\n修复：Android 8 闪退、AIDL 编译失败\n\nAGPL-3.0 禁止商用" \
+            --prerelease
