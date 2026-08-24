@@ -39,9 +39,6 @@ dependencies {
     implementation("dev.rikka.shizuku:api:13.1.5")
     implementation("dev.rikka.shizuku:provider:13.1.5")
 
-    // USB Host
-    implementation("androidx.core:core:1.12.0")
-
     // HTTP 服务（用 NanoHTTPD 轻量实现 API）
     implementation("org.nanohttpd:nanohttpd:2.3.1")
 }
