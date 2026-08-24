@@ -24,6 +24,15 @@
             android:multiprocess="false"
             android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
 
+        <!-- 命令行授权广播接收器 -->
+        <receiver
+            android:name=".CmdlineAuthReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.example.kalipassthrough.ACTION_CMDLINE_AUTH" />
+            </intent-filter>
+        </receiver>
+
         <!-- 透传 Binder 服务：其他应用通过 bindService 调用 -->
         <service
             android:name=".PassthroughService"

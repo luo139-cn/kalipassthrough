@@ -28,11 +28,127 @@
             android:textColor="#7A8194"
             android:textSize="13sp" />
 
-        <!-- 状态卡片 -->
+        <!-- 授权卡片 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
+            android:background="#1A1E27"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="授权方式（二选一）"
+                android:textColor="#7A8194"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/auth_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="未授权"
+                android:textColor="#FFB020"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/shizuku_auth_btn"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="#2563EB"
+                android:text="① Shizuku 授权"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/cmdline_auth_btn"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="#2A2F3A"
+                android:text="② 命令行授权"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+        <!-- 命令行卡片（默认隐藏，点命令行授权后显示） -->
+        <LinearLayout
+            android:id="@+id/cmdline_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="#1A1E27"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="复制命令去执行"
+                android:textColor="#7A8194"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="电脑 ADB："
+                android:textColor="#FFFFFF"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/adb_cmd_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="#0B0D12"
+                android:fontFamily="monospace"
+                android:padding="10dp"
+                android:textIsSelectable="true"
+                android:text="adb shell am broadcast ..."
+                android:textColor="#4ADE80"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Termux（rish）："
+                android:textColor="#FFFFFF"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/rish_cmd_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="#0B0D12"
+                android:fontFamily="monospace"
+                android:padding="10dp"
+                android:textIsSelectable="true"
+                android:text="rish -c '...'"
+                android:textColor="#4ADE80"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/check_auth_btn"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="#22C55E"
+                android:text="已执行，检查授权"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+        <!-- 状态卡片 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
             android:background="#1A1E27"
             android:orientation="vertical"
             android:padding="16dp">
